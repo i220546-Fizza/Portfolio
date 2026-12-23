@@ -27,7 +27,7 @@ opens the visitor's email app. Never commit `.env` files or API keys.
 - CV: replace `public/Fizza-Sarfraz-CV.pdf`
 
 ## Folders
-    public/           photo, CV, screenshots
+    public/           CV and screenshots
     scripts/          prerendering
     src/components/   shared UI
     src/data/         all content

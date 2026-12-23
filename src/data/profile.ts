@@ -7,7 +7,6 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/fizza-sarfraz-45aa052a2",
   fiverr: "https://www.fiverr.com/sellers/fizzasarfraz1",
   cvUrl: "/Fizza-Sarfraz-CV.pdf",
-  photo: "/profile.webp",
 };
 
 export const skills: [string, string[]][] = [

@@ -14,7 +14,7 @@ const reasons: [string, string, string][] = [
 export function Home() {
   return (
     <div className="wrap">
-      <div className="grid gap-10 pt-12 sm:pt-20 lg:grid-cols-[1.7fr_1fr] lg:items-center">
+      <div className="max-w-3xl pt-12 sm:pt-20">
         <div className="rise">
           <p className="text-sm font-semibold text-clay">{profile.role}</p>
           <h1 className="mt-5 text-4xl leading-[1.08] font-semibold sm:text-6xl">Machine learning that works inside real applications.</h1>
@@ -30,7 +30,6 @@ export function Home() {
             <a className="underline underline-offset-4" href={`mailto:${profile.email}`}>{profile.email}</a>
           </p>
         </div>
-        <img src={profile.photo} alt={`Portrait of ${profile.name}`} width={720} height={900} className="rise mx-auto w-full max-w-xs rounded-t-full border border-line bg-sand p-2 lg:max-w-sm" />
       </div>
 
       <Section title="Why shortlist me">

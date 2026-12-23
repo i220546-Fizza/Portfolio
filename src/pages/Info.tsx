@@ -8,14 +8,13 @@ import { featured, projects } from "../data/projects";
 export function About() {
   return (
     <Page title="About me">
-      <div className="grid gap-10 lg:grid-cols-[1fr_18rem]">
+      <div>
         <div className="max-w-2xl space-y-4 text-lg leading-relaxed">
           <p>I completed a BS in Artificial Intelligence at FAST-NUCES Islamabad and am now studying for an MS in Artificial Intelligence at NUST.</p>
           <p>My work spans retrieval pipelines and fine-tuned language models, computer vision, explainable machine learning, predictive modelling and full-stack products.</p>
           <p>I care about models whose behaviour can be checked: honest baselines, held-out testing and stated limitations.</p>
           <div className="flex flex-wrap gap-3 pt-2"><CvButton solid /><Link className="btn btn-line" to="/contact">Contact me</Link></div>
         </div>
-        <img src={profile.photo} alt={`Portrait of ${profile.name}`} width={720} height={900} loading="lazy" className="w-full max-w-xs rounded-lg border border-line" />
       </div>
       <Section title="Research interests"><Tags items={["Explainable AI", "Dataset shift", "Medical AI", "Computer vision", "Retrieval-augmented generation"]} /></Section>
     </Page>
