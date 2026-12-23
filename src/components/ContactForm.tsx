@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { profile } from "../data/content";
+import { profile } from "../data/profile";
 
 const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
 const field = "mt-1 w-full rounded-md border border-line bg-paper px-3 py-2.5 text-base";

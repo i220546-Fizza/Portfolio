@@ -1,22 +1,31 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { profile, type Project } from "../data/content";
+import { profile } from "../data/profile";
+import type { Project } from "../data/projects";
 
-export function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
+export function Page({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="wrap pt-20 sm:pt-28">
-      <div className="grid gap-8 border-t border-line pt-8 lg:grid-cols-[16rem_1fr] lg:gap-14">
-        <div>
-          <h2 id={`${id}-title`} className="text-3xl font-semibold text-olive">{title}</h2>
-          {intro && <p className="mt-3 text-sm leading-relaxed text-muted">{intro}</p>}
-        </div>
-        <div className="min-w-0">{children}</div>
+    <div className="wrap pt-14 sm:pt-20">
+      <h1 className="text-4xl font-semibold sm:text-5xl">{title}</h1>
+      {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
+      <div className="mt-10">{children}</div>
+    </div>
+  );
+}
+
+export function Section({ title, link, children }: { title: string; link?: { to: string; label: string }; children: ReactNode }) {
+  return (
+    <section className="mt-16 border-t border-line pt-8 sm:mt-24">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <h2 className="text-3xl font-semibold text-olive">{title}</h2>
+        {link && <Link to={link.to} className="text-sm font-semibold text-clay underline underline-offset-4">{link.label}</Link>}
       </div>
+      {children}
     </section>
   );
 }
 
-export function Tags({ items }: { items: string[] }) {
+export function Tags({ items }: { items: readonly string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((t) => <li key={t} className="rounded border border-line bg-cream px-2.5 py-1 text-xs text-muted">{t}</li>)}
@@ -24,44 +33,58 @@ export function Tags({ items }: { items: string[] }) {
   );
 }
 
-export function Pending({ children }: { children: ReactNode }) {
-  return <span className="text-sm italic text-clay">To be added: {children}</span>;
+export function StatusBadge({ status }: { status: Project["status"] }) {
+  const tone = status === "Completed" ? "bg-olive text-cream" : status === "In progress" ? "bg-clay text-cream" : "border border-clay text-clay";
+  return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone}`}>{status}</span>;
+}
+
+export function Grid({ items }: { items: Project[] }) {
+  return <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{items.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>;
 }
 
 export function ProjectCard({ p }: { p: Project }) {
   return (
-    <article className="group relative flex flex-col gap-4 rounded-lg border border-line bg-paper p-6 transition duration-300 hover:-translate-y-1 hover:border-olive">
-      <p className="text-xs font-semibold text-clay">{p.category}</p>
+    <article className="group relative flex flex-col gap-4 overflow-hidden rounded-lg border border-line bg-paper p-6 transition duration-300 hover:-translate-y-1 hover:border-olive">
+      {p.shot && <img src={p.shot} alt={`Screenshot of ${p.title}`} width={1120} height={700} loading="lazy" className="-mx-6 -mt-6 w-[calc(100%+3rem)] max-w-none border-b border-line" />}
+      <div><StatusBadge status={p.status} /></div>
       <h3 className="text-2xl font-semibold">
         <Link to={`/projects/${p.slug}`} className="after:absolute after:inset-0 group-hover:text-olive">{p.title}</Link>
       </h3>
       <p className="text-sm leading-relaxed text-muted">{p.summary}</p>
-      <dl className="space-y-2 text-sm">
-        <div><dt className="font-semibold">Challenge</dt><dd>{p.challenge || <Pending>the hardest problem solved</Pending>}</dd></div>
-        <div><dt className="font-semibold">Outcome</dt><dd>{p.outcome || <Pending>measured results</Pending>}</dd></div>
-      </dl>
       <div className="mt-auto space-y-4">
-        <Tags items={p.stack} />
-        <p className="flex justify-between gap-3 text-sm font-semibold text-olive">
-          <span aria-hidden="true">Read case study →</span>
-          {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="relative z-10 underline underline-offset-4">GitHub</a>}
-        </p>
+        <Tags items={p.tech.slice(0, 6)} />
+        <p aria-hidden="true" className="text-sm font-semibold text-olive">View project →</p>
       </div>
     </article>
   );
 }
 
-export function CvButton() {
-  const [asked, setAsked] = useState(false);
-  if (profile.cvUrl) return <a className="btn btn-line" href={profile.cvUrl} download>Download CV</a>;
+export function Flow({ steps }: { steps: string[] }) {
   return (
-    <>
-      <button type="button" className="btn btn-line" onClick={() => setAsked(true)}>Download CV</button>
-      {asked && (
-        <p role="status" className="w-full text-sm text-muted">
-          The CV is not uploaded yet. <a className="text-clay underline" href={`mailto:${profile.email}?subject=CV%20request`}>Email me for a copy.</a>
-        </p>
-      )}
-    </>
+    <ol className="flex flex-col items-stretch gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+      {steps.map((s, i) => (
+        <li key={s} className="flex flex-col items-center gap-2 sm:flex-row">
+          <span className="w-full rounded-md border border-olive bg-paper px-3 py-2 text-center text-sm">{s}</span>
+          {i < steps.length - 1 && <span aria-hidden="true" className="rotate-90 text-clay sm:rotate-0">→</span>}
+        </li>
+      ))}
+    </ol>
   );
+}
+
+export function Timeline({ items }: { items: { when: string; title: string; text: string }[] }) {
+  return (
+    <ol className="space-y-7">
+      {items.map((x) => (
+        <li key={x.title} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-6">
+          <p className="text-sm text-clay">{x.when}</p>
+          <div><h3 className="text-lg font-semibold">{x.title}</h3><p className="mt-1 text-muted">{x.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function CvButton({ solid }: { solid?: boolean }) {
+  return <a className={`btn ${solid ? "btn-solid" : "btn-line"}`} href={profile.cvUrl} download>Download CV</a>;
 }
